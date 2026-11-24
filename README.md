@@ -39,6 +39,7 @@ AI Agent 驱动的软件测试技能集合，面向 iFlow CLI，覆盖软件测�
 | **dev-environment-setup** | 开发环境配置与安装 | env_catalog.md, installation-guide.md |
 | **environment-cleanup** | 系统环境整理与磁盘清理 | report-template.html |
 | **darwin-skill** | Skill 自动优化与评分 | run_eval.py |
+| **embedded-test-environment-setup** | 嵌入式测试环境搭建（多编号 SOP，离线优先） | `references/environment_setup.md` |
 
 ## 🔄 完整工作流
 
@@ -393,7 +394,10 @@ qa-skills/
 │   ├── references/
 │   └── scripts/
 ├── AGENTS.md                   # Agent 指南
-└── CLAUDE.md                   # Claude Code 指南
+├── CLAUDE.md                   # Claude Code 指南
+├── .agents/                    # 从外部仓库安装的技能（zentao-cli、zentao-tour、release）
+├── .claude/                    # claude-cli 安装的插件技能
+└── agent/                      # agent 框架技能子目录
 ```
 
 ### 技能内部结构

@@ -8,7 +8,7 @@ AI Agent Testing Skills Collection for iFlow CLI. 33 skills for software testing
 
 ---
 
-## Skill Inventory (29 Skills)
+## Skill Inventory (33 Skills)
 
 | Skill | Purpose | Commands/Resources |
 |-------|---------|-------------------|

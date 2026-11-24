@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is an **AI Agent Testing Skills Collection** (测试技能集合) for iFlow CLI, containing 19 specialized skills that automate the software testing lifecycle—from requirements analysis to test execution.
+This is an **AI Agent Testing Skills Collection** (测试技能集合) for iFlow CLI, containing **33+ specialized skills** that automate the software testing lifecycle—from requirements analysis to test execution.
 
 **Key Documentation**: [AGENTS.md](AGENTS.md) contains complete skill descriptions, workflows, and usage examples.
 
-## Skill Inventory (19 Skills)
+## Skill Inventory (33 Skills)
 
 | Skill | Purpose | Key Scripts/Resources |
 |-------|---------|----------------------|
@@ -22,7 +22,8 @@ This is an **AI Agent Testing Skills Collection** (测试技能集合) for iFlow
 | `webapp-testing` | Playwright-based web testing | with_server.py |
 | `agent-browser` | Browser automation CLI | npx agent-browser |
 | `lanhu-design` | Lanhu/Axure prototype analysis | MCP Server |
-| `skill-creator` | Create and evaluate skills | run_eval.py, aggregate_benchmark.py |
+| `skill-creator` | Create and evaluate skills | run_eval.py, quick_validate.py |
+| `darwin-skill` | Autonomous skill optimizer (hill-climbing + eval) | run_eval.py |
 | `ui-ux-pro-max` | UI/UX design intelligence | 50+ styles, 161 palettes |
 | `theme-factory` | Apply themes to slides/docs | 10 preset themes |
 | `doc-coauthoring` | Documentation collaboration | — |
@@ -31,6 +32,20 @@ This is an **AI Agent Testing Skills Collection** (测试技能集合) for iFlow
 | `xlsx` | Excel processing | recalc.py |
 | `pdf` | PDF processing | pypdf, pdfplumber |
 | `pptx` | PPT processing | thumbnail.py, markitdown |
+| `github-discover` | GitHub search + daily trending repo → blog post generator | github_api.py, daily_discover.py |
+| `zentao-bug-submitter` | 禅道 Bug 自动提交（REST API v1） | zentao_client.py |
+| `browser-use` | CDP browser automation (crawl/test/screenshot/form) | browser-use CLI |
+| `ai-agent-testing` | AI Agent behavior/planning/security boundary testing | prompts/ |
+| `prompt-testing` | Prompt quality evaluation and boundary testing | prompts/ |
+| `prompt-injection-testing` | Prompt injection attack detection | prompts/ |
+| `performance-test-jmeter` | JMeter performance test plans and reports | performance-test-jmeter.md |
+| `capacity-planning-analysis` | Capacity planning and bottleneck analysis | capacity-planning-analysis.md |
+| `mobile-testing` | Mobile app functional and compatibility testing | mobile-testing.md |
+| `security-testing` | Security scanning and penetration testing workflow | security-testing.md |
+| `performance-test-k6` | k6 performance test plans and scripts | prompts/ |
+| `dev-environment-setup` | Development environment configuration and installation | env_catalog.md |
+| `environment-cleanup` | System environment organization and disk cleanup | report-template.html |
+| `embedded-test-environment-setup` | Embedded test environment setup via multi-number SOP | environment_setup.md |
 
 ## Common Development Commands
 
@@ -117,7 +132,47 @@ python -m markitdown presentation.pptx
 python pptx/scripts/thumbnail.py presentation.pptx
 ```
 
-## High-Level Architecture
+## Project Structure
+
+```
+qa-skills/
+├── agent-browser/              # 浏览器自动化 (npx agent-browser)
+├── requirements-orchestrator/       # 需求分析全流程编排
+├── doc-based-testcase-generator/  # 文档驱动用例生成
+├── doc-coauthoring/            # 文档协作
+├── huashu-nuwa/                # 女娲造人：人物思维蒸馏
+├── lanhu-design/               # 蓝湖设计稿分析 (MCP Server)
+├── pdf/                        # PDF 处理
+├── pptx/                       # PPT 处理
+├── prompt-engineer/            # Prompt 工程
+├── skill-creator/              # 技能创建与评估
+├── darwin-skill/               # Skill 自动优化与评分
+├── test-effort-estimator/      # 测试工作量评估
+├── testcase-generator/         # 测试用例生成
+├── testcase-planner/           # 测试规划
+├── theme-factory/              # 主题工厂
+├── ui-ux-pro-max/             # UI/UX 设计智能
+├── webapp-testing/             # Web应用测试 (Playwright)
+├── xlsx/                       # Excel 处理
+├── github-discover/            # GitHub 搜索 + 每日热榜文章生成
+├── browser-use/                # CDP 浏览器自动化（爬取/截图/表单交互/测试）
+├── ai-agent-testing/           # AI Agent 行为/规划/安全边界测试
+├── prompt-testing/             # Prompt 质量评估与边界测试
+├── prompt-injection-testing/   # Prompt 注入攻击检测与安全测试
+├── performance-test-jmeter/    # JMeter 性能测试方案与报告
+├── capacity-planning-analysis/ # 容量规划与瓶颈分析
+├── mobile-testing/             # 移动端功能与兼容性测试
+├── security-testing/           # 安全扫描与渗透测试流程
+├── performance-test-k6/        # k6 性能测试方案与脚本
+├── dev-environment-setup/      # 开发环境配置与安装
+├── environment-cleanup/        # 系统环境整理与磁盘清理
+├── embedded-test-environment-setup/ # 嵌入式测试环境搭建（多编号 SOP）
+├── zentao-bug-submitter/       # 禅道 Bug 自动提交（REST API v1）
+├── AGENTS.md                   # Agent 指南
+├── CLAUDE.md                   # Claude Code 指南
+├── .agents/                    # 从外部仓库安装的技能（zentao-cli、zentao-tour、release）
+└── .claude/                    # claude-cli 安装的插件技能
+```
 
 ### Skill Organization
 
@@ -207,17 +262,28 @@ requirements-orchestrator/                              scripts/validate.py
 - testcase-planner, testcase-generator, doc-based-testcase-generator
 - test-effort-estimator, webapp-testing
 
-**Design & Documentation Skills**:
+**Browser & Automation**:
+- agent-browser (npx agent-browser)
+- browser-use (CDP automation)
+
+**Design & Documentation**:
 - lanhu-design, ui-ux-pro-max, theme-factory
 - doc-coauthoring, prompt-engineer
 
-**Platform & Engineering Skills**:
-- agent-browser, skill-creator
+**Quality Assurance Extensions**:
+- ai-agent-testing, prompt-testing, prompt-injection-testing
+- performance-test-jmeter, performance-test-k6
+- capacity-planning-analysis, mobile-testing, security-testing
+- zentao-bug-submitter, github-discover
+- embedded-test-environment-setup, environment-cleanup, dev-environment-setup
 
-**File Processing Skills**:
+**Skill Engineering**:
+- skill-creator, darwin-skill
+
+**File Processing**:
 - xlsx, pdf, pptx
 
-**Advanced Skills**:
+**Advanced / Distillation**:
 - huashu-nuwa (人物思维蒸馏)
 
 ## Working with Scripts
@@ -246,3 +312,15 @@ This keeps the context window clean—these scripts handle complex workflows rel
 
 ### lanhu-design (Lanhu MCP Server)
 - `LANHU_COOKIE` - Blue Lake platform authentication (configured in `.claude/settings.json`)
+
+### github-discover
+- `GITHUB_TOKEN` - GitHub API token (optional, rate limit 5000/hr)
+
+### zentao-bug-submitter
+- `ZENTAO_URL`, `ZENTAO_ACCOUNT`, `ZENTAO_PASSWORD` / `ZENTAO_TOKEN`
+- `ZENTAO_VERIFY_SSL` - Set to `0` for self-signed certs
+
+### browser-use
+- `BROWSER_USE_API_KEY` - Browser Use Cloud API key (remote browser)
+- `BH_DOMAIN_SKILLS` - Enable domain-level skills (`1`)
+- `BH_AGENT_WORKSPACE` - Custom workspace path
